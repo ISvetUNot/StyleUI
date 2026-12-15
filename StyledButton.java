@@ -35,6 +35,11 @@ public class StyledButton extends AnimatedComponent {
 
     //region Public API
     public void addActionListener(ActionListener listener) { if (listener != null) listeners.add(listener); }
+    public void doClick() {
+        if (!isEnabled()) return;
+        ActionEvent event = new ActionEvent(this, ActionEvent.ACTION_PERFORMED, text);
+        for (ActionListener listener : new ArrayList<>(listeners)) listener.actionPerformed(event);
+    }
     public String getText() { return text; }
     public void setText(String text) { LocalizationBridge.externalTextChanged(this, text, this::applyLocalizedText); }
     public void setLocalizationKey(String key) { LocalizationBridge.unbind(this); LocalizationBridge.bind(this, key, this::applyLocalizedText); }
@@ -71,6 +76,7 @@ public class StyledButton extends AnimatedComponent {
             sheen.dispose();
         }
         drawCenteredText(g2d, text, style.text, Math.max(9f, h * 0.34f), x, y, bw, bh);
+        paintControllerFocus(g2d, x, y, bw - 1, bh - 1, Math.round(arc));
         g2d.dispose();
     }
     //endregion

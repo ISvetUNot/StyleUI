@@ -607,6 +607,7 @@ public class StyledComboBox extends AnimatedComponent {
             g2d.drawString(display, scaled(horizontalPadding), (h - fm.getHeight()) / 2 + fm.getAscent());
         }
         paintArrow(g2d, w, h);
+        paintControllerFocus(g2d, 1, 1, w - 3, h - 3, Math.round(currentArc));
         g2d.dispose();
     }
     //endregion

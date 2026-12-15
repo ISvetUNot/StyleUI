@@ -277,6 +277,7 @@ public class StyledSlider extends AnimatedComponent {
             paintVerticalLabels(g2d, pad, trackLength, w, parentScale());
         }
         if (style == Style.GLASS) paintGlassSheen(g2d, w, h, Math.clamp(Math.min(w, h) * 0.3f, scaled(4), scaled(14)), reflectionPhase);
+        paintControllerFocus(g2d, 1, 1, w - 3, h - 3, Math.max(4, scaled(8)));
         g2d.dispose();
     }
     //endregion

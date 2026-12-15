@@ -10,7 +10,7 @@ public class StyledToggleButton extends JToggleButton {
     //region Variables
     private Style style;
     private double animation, reflectionPhase;
-    private boolean mouseOver, mousePressed;
+    private boolean mouseOver, mousePressed, controllerFocused;
     private Dimension baseParentSize;
     private Runnable animationTask;
 
@@ -71,6 +71,11 @@ public class StyledToggleButton extends JToggleButton {
     public void setStyle(Style style) {
         if (style == null || style == this.style) return;
         this.style = style;
+        repaint();
+    }
+    public void setControllerFocused(boolean focused) {
+        if (controllerFocused == focused) return;
+        controllerFocused = focused;
         repaint();
     }
 
@@ -151,6 +156,11 @@ public class StyledToggleButton extends JToggleButton {
 
         g2d.setColor(style.accent);
         g2d.drawRoundRect(x, y, bw - 1, bh - 1, Math.round(arc), Math.round(arc));
+        if (controllerFocused) {
+            g2d.setColor(Color.WHITE);
+            g2d.setStroke(new BasicStroke(Math.max(1.5f, scaled(2))));
+            g2d.drawRoundRect(x, y, bw - 1, bh - 1, Math.round(arc), Math.round(arc));
+        }
 
         if (style == Style.GLASS) {
             Graphics2D sheen = (Graphics2D) g2d.create();
@@ -272,7 +282,7 @@ public class StyledToggleButton extends JToggleButton {
         enableEvents(AWTEvent.MOUSE_EVENT_MASK | AWTEvent.MOUSE_MOTION_EVENT_MASK);
 
         animationTask = () -> {
-            double target = mouseOver || mousePressed || isSelected() ? 1.0 : 0.0;
+            double target = mouseOver || mousePressed || isSelected() || controllerFocused ? 1.0 : 0.0;
             double old = animation;
             animation += (target - animation) * 0.22;
             if (Math.abs(animation - target) < 0.003) animation = target;

@@ -9,6 +9,7 @@ public abstract class AnimatedComponent extends JComponent {
     //region Variables
     protected double animation, reflectionPhase;
     protected boolean mouseOver, mousePressed;
+    private boolean controllerFocused;
     private Dimension baseParentSize;
     private final Runnable animationTask;
 
@@ -23,7 +24,7 @@ public abstract class AnimatedComponent extends JComponent {
         setOpaque(false);
         enableEvents(AWTEvent.MOUSE_EVENT_MASK | AWTEvent.MOUSE_MOTION_EVENT_MASK);
         animationTask = () -> {
-            double target = mouseOver || mousePressed ? 1.0 : 0.0;
+            double target = mouseOver || mousePressed || controllerFocused ? 1.0 : 0.0;
             double old = animation;
             animation += (target - animation) * 0.22;
             if (Math.abs(animation - target) < 0.003) animation = target;
@@ -52,6 +53,17 @@ public abstract class AnimatedComponent extends JComponent {
         super.removeNotify();
     }
     protected abstract Style getStyle();
+    public void setControllerFocused(boolean focused) {
+        if (controllerFocused == focused) return;
+        controllerFocused = focused;
+        repaint();
+    }
+    protected void paintControllerFocus(Graphics2D g2d, int x, int y, int width, int height, int arc) {
+        if (!controllerFocused) return;
+        g2d.setColor(Color.WHITE);
+        g2d.setStroke(new BasicStroke(Math.max(1.5f, scaled(2))));
+        g2d.drawRoundRect(x, y, width, height, arc, arc);
+    }
     protected void processMouseEvent(MouseEvent e) {
         switch (e.getID()) {
             case MouseEvent.MOUSE_ENTERED -> mouseOver = true;

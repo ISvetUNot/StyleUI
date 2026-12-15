@@ -52,6 +52,12 @@ public class StyledToggle extends AnimatedComponent {
         this.selected = selected;
         repaint();
     }
+    public void doClick() {
+        if (!isEnabled()) return;
+        selected = !selected;
+        repaint();
+        fireActionEvent();
+    }
     public void addActionListener(ActionListener listener) { if (listener != null) listeners.add(listener); }
     @Override public void setEnabled(boolean enabled) {
         super.setEnabled(enabled);
@@ -82,6 +88,7 @@ public class StyledToggle extends AnimatedComponent {
         g2d.setFont(new Font("SansSerif", Font.BOLD, Math.round(Math.clamp(h * 0.40f, 9, 32))));
         FontMetrics fm = g2d.getFontMetrics();
         g2d.drawString(text, size * 2 + scaled(9), y + (size + fm.getAscent() - fm.getDescent()) / 2);
+        paintControllerFocus(g2d, 0, 0, getWidth() - 1, getHeight() - 1, Math.max(4, size));
         g2d.dispose();
     }
     //endregion
